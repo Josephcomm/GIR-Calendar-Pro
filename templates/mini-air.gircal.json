@@ -1,0 +1,54 @@
+{
+  "format": "gir-calendar-pro/template",
+  "version": 1,
+  "template": {
+    "id": "mini-air",
+    "name": "Air",
+    "category": "Minimaliste",
+    "description": "Grille 3×4 très aérée, chiffres fins alignés à gauche, aucun filet.",
+    "config": {
+      "layout": {
+        "cols": 3,
+        "rows": 4,
+        "monthGapX": 14,
+        "monthGapY": 12,
+        "numberAlign": "left",
+        "titleAlign": "left",
+        "yearAlign": "left",
+        "titleHeight": 14
+      },
+      "locale": {
+        "dayNameFormat": "initial"
+      },
+      "styles": {
+        "year": {
+          "font": "ArialMT",
+          "size": 60,
+          "tracking": -20
+        },
+        "monthName": {
+          "font": "ArialMT",
+          "size": 13,
+          "textCase": "lower",
+          "tracking": 0
+        },
+        "date": {
+          "font": "ArialMT",
+          "size": 9
+        },
+        "saturday": {
+          "size": 9
+        },
+        "sunday": {
+          "size": 9,
+          "color": "#9a9a9a"
+        },
+        "dayName": {
+          "font": "ArialMT",
+          "size": 6,
+          "color": "#9a9a9a"
+        }
+      }
+    }
+  }
+}

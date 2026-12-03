@@ -1,0 +1,27 @@
+{
+  "format": "gir-calendar-pro/template",
+  "version": 1,
+  "template": {
+    "id": "we-columns",
+    "name": "Colonnes week-end",
+    "category": "Week-ends colorés",
+    "description": "Colonnes du samedi et du dimanche entièrement colorées.",
+    "config": {
+      "graphics": {
+        "weekendBackground": {
+          "enabled": true,
+          "color": "#fdebd0"
+        }
+      },
+      "styles": {
+        "saturday": {
+          "color": "#ca6f1e"
+        },
+        "sunday": {
+          "color": "#ca6f1e",
+          "font": "Arial-BoldMT"
+        }
+      }
+    }
+  }
+}

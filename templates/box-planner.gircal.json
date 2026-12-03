@@ -1,0 +1,63 @@
+{
+  "format": "gir-calendar-pro/template",
+  "version": 1,
+  "template": {
+    "id": "box-planner",
+    "name": "Planning à cases",
+    "category": "Avec cases",
+    "description": "Un mois par page, grandes cases encadrées pour écrire, chiffre en haut à gauche.",
+    "config": {
+      "page": {
+        "orientation": "landscape",
+        "width": 297,
+        "height": 210,
+        "monthsPerPage": 1
+      },
+      "layout": {
+        "cols": 1,
+        "rows": 1,
+        "numberAlign": "left",
+        "numberVAlign": "top",
+        "cellPadding": 1.5,
+        "titleHeight": 10,
+        "dayNamesHeight": 5
+      },
+      "locale": {
+        "dayNameFormat": "full"
+      },
+      "display": {
+        "eventNames": true,
+        "adjacentDays": true
+      },
+      "graphics": {
+        "cellOutline": {
+          "enabled": true,
+          "width": 0.2,
+          "color": "#888888"
+        }
+      },
+      "styles": {
+        "date": {
+          "size": 14,
+          "autoSize": false
+        },
+        "saturday": {
+          "size": 14,
+          "autoSize": false
+        },
+        "sunday": {
+          "size": 14,
+          "autoSize": false
+        },
+        "holiday": {
+          "size": 14,
+          "autoSize": false
+        },
+        "adjacent": {
+          "size": 14,
+          "autoSize": false
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "format": "gir-calendar-pro/template",
+  "version": 1,
+  "template": {
+    "id": "ele-serif",
+    "name": "Sérif élégant",
+    "category": "Élégant",
+    "description": "Didone et italique, grands interlettrages, chiffres centrés sans cadre.",
+    "config": {
+      "layout": {
+        "cols": 3,
+        "rows": 4,
+        "monthGapY": 14,
+        "titleHeight": 18
+      },
+      "styles": {
+        "year": {
+          "font": "TimesNewRomanPSMT",
+          "size": 64,
+          "tracking": 300
+        },
+        "monthName": {
+          "font": "Georgia-Italic",
+          "size": 16,
+          "textCase": "none",
+          "tracking": 0
+        },
+        "dayName": {
+          "font": "TimesNewRomanPSMT",
+          "size": 7,
+          "tracking": 200
+        },
+        "date": {
+          "font": "TimesNewRomanPSMT",
+          "size": 11
+        },
+        "saturday": {
+          "font": "TimesNewRomanPSMT"
+        },
+        "sunday": {
+          "font": "TimesNewRomanPS-ItalicMT",
+          "color": "#8a6d3b"
+        },
+        "holiday": {
+          "font": "TimesNewRomanPS-ItalicMT",
+          "color": "#8a6d3b"
+        }
+      }
+    }
+  }
+}

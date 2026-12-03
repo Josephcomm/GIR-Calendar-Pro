@@ -1,0 +1,45 @@
+{
+  "format": "gir-calendar-pro/template",
+  "version": 1,
+  "template": {
+    "id": "lin-wall",
+    "name": "Planning mural",
+    "category": "Linéaire",
+    "description": "A1 paysage, lignes de mois avec cases encadrées pour planning d’équipe.",
+    "config": {
+      "page": {
+        "format": "A1",
+        "orientation": "landscape",
+        "width": 841,
+        "height": 594,
+        "dpi": 150
+      },
+      "layout": {
+        "kind": "linear",
+        "monthGapY": 1
+      },
+      "display": {
+        "holidays": true
+      },
+      "graphics": {
+        "cellOutline": {
+          "enabled": true,
+          "width": 0.3,
+          "color": "#999999"
+        },
+        "weekendBackground": {
+          "enabled": true,
+          "color": "#fde9d9"
+        }
+      },
+      "styles": {
+        "year": {
+          "size": 120
+        },
+        "monthName": {
+          "size": 30
+        }
+      }
+    }
+  }
+}

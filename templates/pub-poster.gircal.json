@@ -1,0 +1,36 @@
+{
+  "format": "gir-calendar-pro/template",
+  "version": 1,
+  "template": {
+    "id": "pub-poster",
+    "name": "Affiche publicitaire",
+    "category": "Publicitaire",
+    "description": "A3 portrait, moitié haute libre pour le visuel, calendrier 6×2 compact en bas.",
+    "config": {
+      "page": {
+        "format": "A3",
+        "width": 297,
+        "height": 420,
+        "marginTop": 220
+      },
+      "layout": {
+        "cols": 6,
+        "rows": 2,
+        "yearPosition": "top",
+        "yearHeight": 16,
+        "monthGapX": 4
+      },
+      "styles": {
+        "year": {
+          "font": "Impact",
+          "size": 80,
+          "color": "#e30613"
+        },
+        "monthName": {
+          "font": "Arial-BoldMT",
+          "color": "#e30613"
+        }
+      }
+    }
+  }
+}

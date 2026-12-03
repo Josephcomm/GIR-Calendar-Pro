@@ -1,0 +1,42 @@
+{
+  "format": "gir-calendar-pro/template",
+  "version": 1,
+  "template": {
+    "id": "corp-header",
+    "name": "Espace logo",
+    "category": "Corporate",
+    "description": "Grand espace réservé en haut pour le logo et le slogan, calendrier 4×3 en bas.",
+    "config": {
+      "page": {
+        "marginTop": 70
+      },
+      "layout": {
+        "cols": 4,
+        "rows": 3,
+        "yearPosition": "top",
+        "yearHeight": 12,
+        "yearAlign": "right",
+        "monthGapX": 6
+      },
+      "graphics": {
+        "monthBackground": {
+          "enabled": true,
+          "color": "#f4f4f4"
+        },
+        "cornerRadius": 1.5
+      },
+      "styles": {
+        "year": {
+          "font": "Arial-BoldMT",
+          "size": 30,
+          "color": "#d35400"
+        },
+        "monthName": {
+          "font": "Arial-BoldMT",
+          "color": "#d35400",
+          "size": 11
+        }
+      }
+    }
+  }
+}

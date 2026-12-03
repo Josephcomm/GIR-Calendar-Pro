@@ -1,0 +1,45 @@
+{
+  "format": "gir-calendar-pro/template",
+  "version": 1,
+  "template": {
+    "id": "pub-strip",
+    "name": "Bande promo",
+    "category": "Publicitaire",
+    "description": "Format bannière horizontale 12×1, idéal pour bas de flyer.",
+    "config": {
+      "page": {
+        "format": "custom",
+        "width": 420,
+        "height": 100,
+        "orientation": "landscape",
+        "marginTop": 6,
+        "marginBottom": 6,
+        "marginLeft": 6,
+        "marginRight": 6
+      },
+      "layout": {
+        "cols": 12,
+        "rows": 1,
+        "monthGapX": 3,
+        "yearPosition": "none",
+        "titleHeight": 14
+      },
+      "locale": {
+        "dayNameFormat": "initial"
+      },
+      "styles": {
+        "monthName": {
+          "font": "Arial-BoldMT",
+          "size": 9,
+          "color": "#ffffff"
+        }
+      },
+      "graphics": {
+        "titleBand": {
+          "enabled": true,
+          "color": "#e30613"
+        }
+      }
+    }
+  }
+}

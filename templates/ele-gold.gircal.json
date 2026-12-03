@@ -1,0 +1,58 @@
+{
+  "format": "gir-calendar-pro/template",
+  "version": 1,
+  "template": {
+    "id": "ele-gold",
+    "name": "Or et noir",
+    "category": "Élégant",
+    "description": "Fond noir, filets or, mois en capitales espacées.",
+    "config": {
+      "graphics": {
+        "pageBackground": {
+          "enabled": true,
+          "color": "#111111"
+        },
+        "monthSeparator": {
+          "enabled": true,
+          "color": "#b8953f",
+          "width": 0.2
+        }
+      },
+      "styles": {
+        "year": {
+          "font": "Georgia",
+          "color": "#b8953f",
+          "size": 50,
+          "tracking": 500
+        },
+        "monthName": {
+          "font": "Georgia",
+          "color": "#b8953f",
+          "tracking": 400
+        },
+        "dayName": {
+          "color": "#8c8c8c"
+        },
+        "date": {
+          "font": "Georgia",
+          "color": "#f0f0f0"
+        },
+        "saturday": {
+          "font": "Georgia",
+          "color": "#bfbfbf"
+        },
+        "sunday": {
+          "font": "Georgia",
+          "color": "#b8953f"
+        },
+        "holiday": {
+          "font": "Georgia-Bold",
+          "color": "#b8953f"
+        },
+        "adjacent": {
+          "color": "#444444"
+        }
+      }
+    }
+  }
+}

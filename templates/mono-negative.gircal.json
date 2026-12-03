@@ -1,0 +1,47 @@
+{
+  "format": "gir-calendar-pro/template",
+  "version": 1,
+  "template": {
+    "id": "mono-negative",
+    "name": "Négatif",
+    "category": "Monochrome",
+    "description": "Blanc sur noir, 2×6, grands mois.",
+    "config": {
+      "layout": {
+        "cols": 2,
+        "rows": 6
+      },
+      "graphics": {
+        "pageBackground": {
+          "enabled": true,
+          "color": "#000000"
+        }
+      },
+      "styles": {
+        "year": {
+          "color": "#ffffff"
+        },
+        "monthName": {
+          "color": "#ffffff"
+        },
+        "dayName": {
+          "color": "#bbbbbb"
+        },
+        "date": {
+          "color": "#ffffff"
+        },
+        "saturday": {
+          "color": "#ffffff"
+        },
+        "sunday": {
+          "color": "#ffffff",
+          "font": "Arial-BoldMT"
+        },
+        "holiday": {
+          "color": "#ffffff",
+          "font": "Arial-BoldMT"
+        }
+      }
+    }
+  }
+}

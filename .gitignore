@@ -1,0 +1,17 @@
+node_modules/
+dist/
+release/
+*.ccx
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.psd
+*.psb
+.DS_Store
+Thumbs.db

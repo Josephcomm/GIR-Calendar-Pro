@@ -1,0 +1,36 @@
+{
+  "format": "gir-calendar-pro/template",
+  "version": 1,
+  "template": {
+    "id": "mod-split",
+    "name": "Colonnes",
+    "category": "Moderne",
+    "description": "6×2 paysage, titre à gauche en bandeau vertical, cases carrées.",
+    "config": {
+      "page": {
+        "orientation": "landscape",
+        "width": 297,
+        "height": 210
+      },
+      "layout": {
+        "cols": 4,
+        "rows": 3,
+        "titlePosition": "left",
+        "titleHeight": 18,
+        "squareCells": true
+      },
+      "graphics": {
+        "titleBand": {
+          "enabled": true,
+          "color": "#202020"
+        }
+      },
+      "styles": {
+        "monthName": {
+          "color": "#ffffff",
+          "size": 9
+        }
+      }
+    }
+  }
+}

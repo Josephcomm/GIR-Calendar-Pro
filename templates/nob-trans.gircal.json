@@ -1,0 +1,39 @@
+{
+  "format": "gir-calendar-pro/template",
+  "version": 1,
+  "template": {
+    "id": "nob-trans",
+    "name": "Transparent",
+    "category": "Sans bordures",
+    "description": "Fond transparent, pour superposition sur une photo (texte blanc).",
+    "config": {
+      "generation": {
+        "transparent": true
+      },
+      "styles": {
+        "year": {
+          "color": "#ffffff"
+        },
+        "monthName": {
+          "color": "#ffffff"
+        },
+        "dayName": {
+          "color": "#ffffff",
+          "opacity": 80
+        },
+        "date": {
+          "color": "#ffffff"
+        },
+        "saturday": {
+          "color": "#ffffff"
+        },
+        "sunday": {
+          "color": "#ffd166"
+        },
+        "holiday": {
+          "color": "#ffd166"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "format": "gir-calendar-pro/template",
+  "version": 1,
+  "template": {
+    "id": "year-compact",
+    "name": "Annuel compact",
+    "category": "Annuel",
+    "description": "Année complète sur A4 paysage 6×2, très dense.",
+    "config": {
+      "page": {
+        "orientation": "landscape",
+        "width": 297,
+        "height": 210,
+        "marginTop": 8,
+        "marginBottom": 8,
+        "marginLeft": 8,
+        "marginRight": 8
+      },
+      "layout": {
+        "cols": 6,
+        "rows": 2,
+        "monthGapX": 4,
+        "monthGapY": 6,
+        "yearHeight": 12
+      },
+      "locale": {
+        "dayNameFormat": "initial"
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "format": "gir-calendar-pro/template",
+  "version": 1,
+  "template": {
+    "id": "year-two",
+    "name": "Deux ans",
+    "category": "Annuel",
+    "description": "24 mois en 6×4 sur A3, année dans chaque titre.",
+    "config": {
+      "period": {
+        "monthCount": 24
+      },
+      "page": {
+        "format": "A3",
+        "width": 297,
+        "height": 420
+      },
+      "layout": {
+        "cols": 4,
+        "rows": 6,
+        "monthGapX": 5,
+        "monthGapY": 5
+      },
+      "display": {
+        "yearInMonthTitle": true
+      }
+    }
+  }
+}

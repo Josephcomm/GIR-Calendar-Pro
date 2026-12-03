@@ -1,0 +1,23 @@
+{
+  "format": "gir-calendar-pro/template",
+  "version": 1,
+  "template": {
+    "id": "notes-lines",
+    "name": "Notes lignées",
+    "category": "Avec notes",
+    "description": "2×6 avec quatre lignes de notes sous chaque mois.",
+    "config": {
+      "layout": {
+        "cols": 2,
+        "rows": 6,
+        "notesHeight": 30,
+        "notesLines": 4
+      },
+      "graphics": {
+        "notesLines": {
+          "enabled": true
+        }
+      }
+    }
+  }
+}

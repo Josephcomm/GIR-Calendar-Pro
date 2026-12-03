@@ -1,0 +1,37 @@
+{
+  "format": "gir-calendar-pro/template",
+  "version": 1,
+  "template": {
+    "id": "notes-easel",
+    "name": "Chevalet de bureau",
+    "category": "Avec notes",
+    "description": "Chevalet 210×100 mm recto-verso, un mois par feuillet, phases de lune.",
+    "config": {
+      "page": {
+        "format": "custom",
+        "width": 210,
+        "height": 100,
+        "orientation": "landscape",
+        "monthsPerPage": 1,
+        "marginTop": 8,
+        "marginBottom": 8,
+        "marginLeft": 60,
+        "marginRight": 8
+      },
+      "layout": {
+        "cols": 1,
+        "rows": 1,
+        "titleHeight": 15,
+        "yearPosition": "none"
+      },
+      "display": {
+        "moonPhases": true,
+        "weekNumbers": true
+      },
+      "generation": {
+        "duplex": true,
+        "versoRotate": true
+      }
+    }
+  }
+}

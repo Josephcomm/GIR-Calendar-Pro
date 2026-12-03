@@ -1,0 +1,56 @@
+{
+  "format": "gir-calendar-pro/template",
+  "version": 1,
+  "template": {
+    "id": "mod-bold",
+    "name": "Gras moderne",
+    "category": "Moderne",
+    "description": "Chiffres très gras alignés en haut à gauche, cases arrondies colorées.",
+    "config": {
+      "layout": {
+        "numberAlign": "left",
+        "numberVAlign": "top",
+        "cellGapX": 0.8,
+        "cellGapY": 0.8,
+        "cellPadding": 1
+      },
+      "locale": {
+        "dayNameFormat": "short3"
+      },
+      "graphics": {
+        "cellBackground": {
+          "enabled": true,
+          "color": "#f0f0f0"
+        },
+        "weekendBackground": {
+          "enabled": true,
+          "color": "#ffe3d6"
+        },
+        "cornerRadius": 1.2
+      },
+      "styles": {
+        "date": {
+          "font": "Arial-BoldMT"
+        },
+        "saturday": {
+          "font": "Arial-BoldMT",
+          "color": "#ff5a1f"
+        },
+        "sunday": {
+          "font": "Arial-BoldMT",
+          "color": "#ff5a1f"
+        },
+        "monthName": {
+          "font": "Arial-BoldMT",
+          "size": 18,
+          "textCase": "lower",
+          "align": "left"
+        },
+        "year": {
+          "font": "Impact",
+          "size": 60
+        }
+      }
+    }
+  }
+}

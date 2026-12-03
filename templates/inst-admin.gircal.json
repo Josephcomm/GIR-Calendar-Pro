@@ -1,0 +1,62 @@
+{
+  "format": "gir-calendar-pro/template",
+  "version": 1,
+  "template": {
+    "id": "inst-admin",
+    "name": "Administration",
+    "category": "Institutionnel",
+    "description": "Paysage 6×2, titres en bas de mois, filets verticaux, langue de l’administration.",
+    "config": {
+      "page": {
+        "orientation": "landscape",
+        "width": 297,
+        "height": 210
+      },
+      "layout": {
+        "cols": 6,
+        "rows": 2,
+        "titlePosition": "bottom",
+        "titleHeight": 12,
+        "monthGapX": 5
+      },
+      "graphics": {
+        "borderV": {
+          "enabled": true,
+          "color": "#cccccc",
+          "width": 0.1
+        },
+        "monthSeparator": {
+          "enabled": true,
+          "color": "#888888",
+          "width": 0.2
+        }
+      },
+      "styles": {
+        "monthName": {
+          "font": "Verdana-Bold",
+          "size": 9
+        },
+        "date": {
+          "font": "Verdana",
+          "size": 7
+        },
+        "saturday": {
+          "font": "Verdana",
+          "size": 7
+        },
+        "sunday": {
+          "font": "Verdana",
+          "size": 7
+        },
+        "holiday": {
+          "font": "Verdana-Bold",
+          "size": 7
+        },
+        "dayName": {
+          "font": "Verdana",
+          "size": 5
+        }
+      }
+    }
+  }
+}

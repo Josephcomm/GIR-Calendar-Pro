@@ -1,0 +1,52 @@
+{
+  "format": "gir-calendar-pro/template",
+  "version": 1,
+  "template": {
+    "id": "cmp-a5",
+    "name": "Compact A5",
+    "category": "Compact",
+    "description": "A5, 3×4 serré, jours en initiales, sans espaces.",
+    "config": {
+      "page": {
+        "format": "A5",
+        "width": 148,
+        "height": 210,
+        "marginTop": 8,
+        "marginBottom": 8,
+        "marginLeft": 8,
+        "marginRight": 8
+      },
+      "layout": {
+        "monthGapX": 4,
+        "monthGapY": 4,
+        "monthPadding": 0.5
+      },
+      "locale": {
+        "dayNameFormat": "initial"
+      },
+      "styles": {
+        "year": {
+          "size": 28
+        },
+        "monthName": {
+          "size": 9
+        },
+        "date": {
+          "size": 7
+        },
+        "saturday": {
+          "size": 7
+        },
+        "sunday": {
+          "size": 7
+        },
+        "holiday": {
+          "size": 7
+        },
+        "dayName": {
+          "size": 5
+        }
+      }
+    }
+  }
+}

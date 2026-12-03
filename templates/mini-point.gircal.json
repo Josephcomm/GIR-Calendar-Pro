@@ -1,0 +1,49 @@
+{
+  "format": "gir-calendar-pro/template",
+  "version": 1,
+  "template": {
+    "id": "mini-point",
+    "name": "Point",
+    "category": "Minimaliste",
+    "description": "Paysage 4×3, fériés marqués d’un disque plein, initiales des jours.",
+    "config": {
+      "page": {
+        "orientation": "landscape",
+        "width": 297,
+        "height": 210
+      },
+      "layout": {
+        "cols": 4,
+        "rows": 3,
+        "monthGapX": 10,
+        "monthGapY": 8,
+        "yearPosition": "bottom",
+        "yearHeight": 8
+      },
+      "locale": {
+        "dayNameFormat": "initial"
+      },
+      "graphics": {
+        "holidayMarker": {
+          "enabled": true,
+          "shape": "circle",
+          "filled": true,
+          "color": "#e8e8e8"
+        }
+      },
+      "styles": {
+        "year": {
+          "font": "Arial-BoldMT",
+          "size": 28,
+          "tracking": 400
+        },
+        "holiday": {
+          "color": "#111111"
+        },
+        "sunday": {
+          "color": "#111111"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "format": "gir-calendar-pro/template",
+  "version": 1,
+  "template": {
+    "id": "ele-wedding",
+    "name": "Faire-part",
+    "category": "Élégant",
+    "description": "Carré, un mois par page, cercles fins autour des dates importantes.",
+    "config": {
+      "page": {
+        "orientation": "square",
+        "width": 210,
+        "height": 210,
+        "monthsPerPage": 1,
+        "marginTop": 20,
+        "marginBottom": 20,
+        "marginLeft": 20,
+        "marginRight": 20
+      },
+      "layout": {
+        "cols": 1,
+        "rows": 1,
+        "titleHeight": 20,
+        "dayNamesHeight": 8
+      },
+      "graphics": {
+        "holidayMarker": {
+          "enabled": true,
+          "shape": "circle",
+          "filled": false,
+          "color": "#c9a7a0",
+          "width": 0.2
+        },
+        "eventMarker": {
+          "enabled": true,
+          "color": "#c9a7a0"
+        }
+      },
+      "styles": {
+        "year": {
+          "font": "MinionPro-Regular",
+          "size": 22,
+          "tracking": 600
+        },
+        "monthName": {
+          "font": "MinionPro-It",
+          "size": 40,
+          "textCase": "none"
+        },
+        "date": {
+          "font": "MinionPro-Regular",
+          "size": 18
+        },
+        "saturday": {
+          "font": "MinionPro-Regular",
+          "size": 18
+        },
+        "sunday": {
+          "font": "MinionPro-Regular",
+          "size": 18,
+          "color": "#a5766c"
+        },
+        "holiday": {
+          "font": "MinionPro-Regular",
+          "size": 18,
+          "color": "#a5766c"
+        }
+      }
+    }
+  }
+}

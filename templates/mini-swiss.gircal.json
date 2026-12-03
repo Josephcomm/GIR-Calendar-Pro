@@ -1,0 +1,48 @@
+{
+  "format": "gir-calendar-pro/template",
+  "version": 1,
+  "template": {
+    "id": "mini-swiss",
+    "name": "Suisse",
+    "category": "Minimaliste",
+    "description": "Typographie suisse : titres à gauche, numéros de semaine, filets horizontaux fins.",
+    "config": {
+      "layout": {
+        "cols": 2,
+        "rows": 6,
+        "titlePosition": "left",
+        "titleHeight": 22,
+        "titleAlign": "left",
+        "numberAlign": "right",
+        "monthGapY": 6
+      },
+      "display": {
+        "weekNumbers": true
+      },
+      "graphics": {
+        "borderH": {
+          "enabled": true,
+          "width": 0.1,
+          "color": "#bbbbbb"
+        }
+      },
+      "styles": {
+        "monthName": {
+          "font": "Arial-BoldMT",
+          "size": 12,
+          "textCase": "none",
+          "align": "left"
+        },
+        "date": {
+          "font": "ArialMT",
+          "size": 9
+        },
+        "year": {
+          "font": "Arial-BoldMT",
+          "size": 54,
+          "tracking": -30
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "format": "gir-calendar-pro/template",
+  "version": 1,
+  "template": {
+    "id": "corp-band",
+    "name": "Bandeau entreprise",
+    "category": "Corporate",
+    "description": "Bandeau de titre coloré par mois, cases fines, week-ends grisés.",
+    "config": {
+      "layout": {
+        "titlePosition": "band",
+        "titleHeight": 14,
+        "cellGapX": 0.6,
+        "cellGapY": 0.6
+      },
+      "graphics": {
+        "titleBand": {
+          "enabled": true,
+          "color": "#0b4f8a"
+        },
+        "cellBackground": {
+          "enabled": true,
+          "color": "#f2f5f9"
+        },
+        "weekendBackground": {
+          "enabled": true,
+          "color": "#e1e8f0"
+        },
+        "cornerRadius": 0.6
+      },
+      "styles": {
+        "monthName": {
+          "font": "MyriadPro-Bold",
+          "color": "#ffffff",
+          "size": 13
+        },
+        "date": {
+          "font": "MyriadPro-Regular",
+          "color": "#16324f"
+        },
+        "saturday": {
+          "font": "MyriadPro-Regular",
+          "color": "#16324f"
+        },
+        "sunday": {
+          "font": "MyriadPro-Bold",
+          "color": "#0b4f8a"
+        },
+        "dayName": {
+          "font": "MyriadPro-Bold",
+          "color": "#0b4f8a"
+        },
+        "year": {
+          "font": "MyriadPro-Bold",
+          "color": "#0b4f8a",
+          "size": 40
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "gir-calendar-pro/template",
+  "version": 1,
+  "template": {
+    "id": "corp-twotone",
+    "name": "Bicolore",
+    "category": "Corporate",
+    "description": "Jours de semaine sur bande grise, dimanches en couleur d’accent, chiffres à droite.",
+    "config": {
+      "layout": {
+        "numberAlign": "right",
+        "numberVAlign": "top",
+        "cellPadding": 1.2,
+        "dayNamesHeight": 9
+      },
+      "locale": {
+        "dayNameFormat": "short3"
+      },
+      "graphics": {
+        "dayNamesBand": {
+          "enabled": true,
+          "color": "#2d2d2d"
+        },
+        "borderH": {
+          "enabled": true,
+          "color": "#dddddd",
+          "width": 0.15
+        }
+      },
+      "styles": {
+        "dayName": {
+          "color": "#ffffff",
+          "size": 7
+        },
+        "sunday": {
+          "color": "#27ae60"
+        },
+        "monthName": {
+          "color": "#27ae60"
+        }
+      }
+    }
+  }
+}

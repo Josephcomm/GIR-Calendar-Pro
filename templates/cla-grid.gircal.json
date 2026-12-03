@@ -1,0 +1,45 @@
+{
+  "format": "gir-calendar-pro/template",
+  "version": 1,
+  "template": {
+    "id": "cla-grid",
+    "name": "Grille classique",
+    "category": "Classique",
+    "description": "Grille complète, jours adjacents grisés, semaines de 6 lignes.",
+    "config": {
+      "display": {
+        "adjacentDays": true
+      },
+      "graphics": {
+        "borderH": {
+          "enabled": true,
+          "width": 0.15
+        },
+        "borderV": {
+          "enabled": true,
+          "width": 0.15
+        }
+      },
+      "locale": {
+        "dayNameFormat": "short3"
+      },
+      "styles": {
+        "year": {
+          "font": "Georgia-Bold"
+        },
+        "monthName": {
+          "font": "Georgia-Bold"
+        },
+        "date": {
+          "font": "Georgia"
+        },
+        "saturday": {
+          "font": "Georgia"
+        },
+        "sunday": {
+          "font": "Georgia"
+        }
+      }
+    }
+  }
+}

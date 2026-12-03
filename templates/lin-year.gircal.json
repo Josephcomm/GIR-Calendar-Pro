@@ -1,0 +1,35 @@
+{
+  "format": "gir-calendar-pro/template",
+  "version": 1,
+  "template": {
+    "id": "lin-year",
+    "name": "Année linéaire",
+    "category": "Linéaire",
+    "description": "Douze lignes de 31 jours, A3 paysage, initiales au-dessus des dates.",
+    "config": {
+      "page": {
+        "format": "A3",
+        "orientation": "landscape",
+        "width": 420,
+        "height": 297
+      },
+      "layout": {
+        "kind": "linear",
+        "monthGapY": 2
+      },
+      "locale": {
+        "dayNameFormat": "short2"
+      },
+      "graphics": {
+        "weekendBackground": {
+          "enabled": true,
+          "color": "#eeeeee"
+        },
+        "borderH": {
+          "enabled": true,
+          "width": 0.1
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+const { app, core, action, constants } = require('photoshop');
+// Diagnostic script run manually in Photoshop. Set OUT to a writable path on your machine before running it.
+const OUT = 'C:/temp/gircal-probe.json';
+const result = { steps: [] };
+async function write() {
+  try { require('fs').writeFileSync(OUT, JSON.stringify(result, null, 2)); result.fs = 'ok'; }
+  catch (e) { result.fsError = String(e); }
+}
+(async () => {
+  try {
+    await core.executeAsModal(async (ctx) => {
+      const doc = await app.documents.add({ name: 'GIRCAL_PROBE', width: 1000, height: 800, resolution: 300, mode: constants.NewDocumentMode.RGB, fill: constants.DocumentFill.WHITE });
+      result.steps.push('doc ' + doc.id);
+      const sid = await ctx.hostControl.suspendHistory({ documentID: doc.id, name: 'GIR probe' });
+      const r = await action.batchPlay([
+        { _obj: 'selectNoLayers', _target: [{ _ref: 'layer', _enum: 'ordinal', _value: 'targetEnum' }] },
+        { _obj: 'make', _target: [{ _ref: 'layerSection' }], using: { _obj: 'layerSection', name: 'G1' } },
+        { _obj: 'get', _target: [{ _property: 'layerID' }, { _ref: 'layer', _enum: 'ordinal', _value: 'targetEnum' }] },
+        { _obj: 'make', _target: [{ _ref: 'contentLayer' }], using: { _obj: 'contentLayer', type: { _obj: 'solidColorLayer', color: { _obj: 'RGBColor', red: 255, grain: 0, blue: 0 } },
+          shape: { _obj: 'rectangle', unitValueQuadVersion: 1, top: { _unit: 'pixelsUnit', _value: 100 }, left: { _unit: 'pixelsUnit', _value: 100 }, bottom: { _unit: 'pixelsUnit', _value: 200 }, right: { _unit: 'pixelsUnit', _value: 200 },
+            topRight: { _unit: 'pixelsUnit', _value: 10 }, topLeft: { _unit: 'pixelsUnit', _value: 10 }, bottomLeft: { _unit: 'pixelsUnit', _value: 10 }, bottomRight: { _unit: 'pixelsUnit', _value: 10 } } } },
+        { _obj: 'set', _target: [{ _ref: 'layer', _enum: 'ordinal', _value: 'targetEnum' }], to: { _obj: 'layer', name: 'RECT', opacity: { _unit: 'percentUnit', _value: 100 } } },
+        { _obj: 'make', _target: [{ _ref: 'textLayer' }], using: { _obj: 'textLayer', name: 'TXT', textKey: '28\r\r5', textClickPoint: { _obj: 'paint', horizontal: { _unit: 'percentUnit', _value: 50 }, vertical: { _unit: 'percentUnit', _value: 50 } },
+          textShape: [{ _obj: 'textShape', char: { _enum: 'char', _value: 'paint' }, orientation: { _enum: 'orientation', _value: 'horizontal' } }],
+          textStyleRange: [{ _obj: 'textStyleRange', from: 0, to: 6, textStyle: { _obj: 'textStyle', fontPostScriptName: 'ArialMT', size: { _unit: 'pointsUnit', _value: 12 }, color: { _obj: 'RGBColor', red: 0, grain: 0, blue: 0 }, tracking: 0, autoLeading: false, leading: { _unit: 'pointsUnit', _value: 24 } } }],
+          paragraphStyleRange: [{ _obj: 'paragraphStyleRange', from: 0, to: 6, paragraphStyle: { _obj: 'paragraphStyle', align: { _enum: 'alignmentType', _value: 'center' } } }] } },
+        { _obj: 'set', _target: [{ _ref: 'layer', _enum: 'ordinal', _value: 'targetEnum' }], to: { _obj: 'layer', name: 'TXT', opacity: { _unit: 'percentUnit', _value: 100 } } },
+      ], { modalBehavior: 'execute' });
+      result.batch = r.map((x) => x && (x._obj === 'error' ? 'ERR ' + x.message : (x.layerID ?? 'ok')));
+      await ctx.hostControl.resumeHistory(sid, true);
+      const layers = [];
+      const walk = (ls, d) => { for (const l of ls) { const b = l.boundsNoEffects; layers.push({ d, name: l.name, kind: String(l.kind), b: [b.left, b.top, b.right, b.bottom] }); if (l.layers) walk(l.layers, d + 1); } };
+      walk(doc.layers, 0);
+      result.layers = layers;
+      try { const t = doc.layers.getByName('G1').layers.getByName('TXT').textItem; result.text = { size: t.characterStyle.size, leading: t.characterStyle.leading, pos: t.position }; } catch (e) { result.textErr = String(e); }
+      result.history = doc.historyStates.map((h) => h.name).slice(-3);
+    }, { commandName: 'GIR probe' });
+  } catch (e) { result.error = String(e && e.stack || e); }
+  await write();
+})();

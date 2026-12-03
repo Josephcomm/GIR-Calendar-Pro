@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GIR Calendar Pro — maquette refonte</title>
+<style>
+  :root{
+    --s0:#1b1b1b; --s1:#232323; --s2:#2b2b2b; --s3:#333333; --s4:#3d3d3d;
+    --line:#3a3a3a; --line2:#474747;
+    --tx:#e4e4e4; --tx2:#a3a3a3; --tx3:#757575;
+    --ac:#3d82d6; --ac2:#5b9be3; --acbg:rgba(61,130,214,.16);
+    --ok:#4caf6e;
+  }
+  .light{
+    --s0:#d9d9d9; --s1:#f0f0f0; --s2:#e6e6e6; --s3:#ffffff; --s4:#d4d4d4;
+    --line:#cfcfcf; --line2:#bdbdbd;
+    --tx:#1f1f1f; --tx2:#5f5f5f; --tx3:#8a8a8a;
+    --ac:#1f6fcf; --ac2:#1f6fcf; --acbg:rgba(31,111,207,.12);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#141414;font-family:"Segoe UI",Arial,sans-serif;font-size:11px;color:var(--tx);}
+  .stage{display:flex;gap:28px;padding:32px 36px 40px;align-items:flex-start}
+  .cap{color:#8a8a8a;font-size:11px;margin:0 0 8px 2px;letter-spacing:.3px}
+  .panel{width:360px;height:930px;background:var(--s1);border:1px solid #000;display:flex;flex-direction:column;overflow:hidden;color:var(--tx)}
+  .light.panel{border-color:#9a9a9a}
+  svg.i{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+  /* En-tête */
+  .hdr{display:flex;align-items:center;height:34px;padding:0 8px 0 10px;background:var(--s0);border-bottom:1px solid var(--line)}
+  .mark{width:16px;height:16px;border-radius:3px;background:var(--ac);display:flex;align-items:center;justify-content:center;margin-right:8px}
+  .mark svg{width:11px;height:11px;stroke:#fff}
+  .ttl{font-weight:600;font-size:11.5px;flex:1;letter-spacing:.2px}
+  .ib{width:24px;height:24px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--tx2)}
+  .ib:hover{background:var(--s3)}
+
+  /* Essentiels */
+  .ess{display:flex;gap:8px;padding:8px 10px;background:var(--s1);border-bottom:1px solid var(--line);align-items:flex-end}
+  .fld{display:flex;flex-direction:column;gap:3px}
+  .fl{color:var(--tx3);font-size:9.5px;text-transform:uppercase;letter-spacing:.6px}
+  .step{display:flex;align-items:center;height:24px;background:var(--s2);border:1px solid var(--line);border-radius:4px}
+  .step span{padding:0 8px;font-weight:600;font-size:12px;min-width:38px;text-align:center}
+  .step .a{width:20px;height:22px;display:flex;align-items:center;justify-content:center;color:var(--tx2)}
+  .seg{display:flex;height:24px;background:var(--s2);border:1px solid var(--line);border-radius:4px;padding:1px}
+  .seg b{font-weight:500;display:flex;align-items:center;justify-content:center;min-width:20px;padding:0 4px;white-space:nowrap;border-radius:3px;color:var(--tx2)}
+  .seg b.on{background:var(--s4);color:var(--tx);box-shadow:inset 0 0 0 1px var(--line2)}
+  .light .seg b.on{background:#fff}
+  .seg b svg{width:12px;height:12px}
+  .ess .fld:nth-child(2) .seg{justify-content:space-between}
+
+  /* Aperçu */
+  .pv{position:relative;height:262px;background:var(--s0);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)}
+  .page{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.45);position:relative}
+  .tools{position:absolute;right:8px;top:8px;display:flex;gap:2px;background:var(--s2);border:1px solid var(--line);border-radius:4px;padding:1px;align-items:center}
+  .tools .ib{width:22px;height:20px}
+  .tools .z{color:var(--tx2);font-size:10px;padding:0 4px;min-width:34px;text-align:center}
+  .pager{position:absolute;left:8px;top:8px;display:flex;align-items:center;gap:2px;background:var(--s2);border:1px solid var(--line);border-radius:4px;padding:1px;color:var(--tx2);font-size:10px}
+  .pager .ib{width:20px;height:20px}
+  .meta{position:absolute;left:0;right:0;bottom:0;height:22px;display:flex;align-items:center;gap:10px;padding:0 10px;color:var(--tx2);font-size:10px;background:linear-gradient(transparent,transparent)}
+  .meta i{font-style:normal;color:var(--tx3)}
+  .chip{padding:1px 5px;border:1px solid var(--line2);border-radius:3px;font-size:9px;color:var(--tx2)}
+
+  /* Onglets */
+  .tabs{display:flex;background:var(--s1);border-bottom:1px solid var(--line);padding:0 4px}
+  .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0 6px;color:var(--tx3);font-size:9.5px;border-bottom:2px solid transparent}
+  .tab svg{width:15px;height:15px}
+  .tab.on{color:var(--tx);border-bottom-color:var(--ac)}
+  .tab.on svg{color:var(--ac2)}
+
+  .body{flex:1;overflow:hidden;padding:10px 10px 6px}
+  .sh{display:flex;align-items:center;justify-content:space-between;color:var(--tx2);font-size:9.5px;text-transform:uppercase;letter-spacing:.7px;margin:4px 0 6px}
+  .sh .lnk{text-transform:none;letter-spacing:0;color:var(--ac2);font-size:10px}
+
+  /* Miniatures de disposition */
+  .lays{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+  .lay{height:50px;background:var(--s2);border:1px solid var(--line);border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--tx3)}
+  .lay.on{border-color:var(--ac);background:var(--acbg);color:var(--tx)}
+  .lay .g{display:grid;gap:1.5px}
+  .lay .g i{display:block;background:var(--tx3);border-radius:.5px}
+  .lay.on .g i{background:var(--ac2)}
+  .lay small{font-size:9px}
+
+  .row{display:flex;align-items:center;height:26px;gap:8px}
+  .row .lb{flex:1;color:var(--tx2)}
+  .num{display:flex;align-items:center;height:22px;width:76px;background:var(--s2);border:1px solid var(--line);border-radius:3px;padding:0 6px;justify-content:space-between}
+  .num b{font-weight:500}
+  .num u{text-decoration:none;color:var(--tx3);font-size:9.5px}
+  .num.w{width:60px}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+  .pair .row .lb{font-size:10.5px}
+  .sw{width:34px;height:18px;border-radius:9px;background:var(--s4);position:relative;flex:none}
+  .sw::after{content:"";position:absolute;width:14px;height:14px;border-radius:7px;background:#cfcfcf;top:2px;left:2px}
+  .sw.on{background:var(--ac)}
+  .sw.on::after{left:18px;background:#fff}
+  .sep{height:1px;background:var(--line);margin:8px 0}
+  .adv{display:flex;align-items:center;gap:6px;height:26px;color:var(--tx2);border-top:1px solid var(--line);margin-top:6px}
+  .adv svg{width:11px;height:11px}
+  .segw{display:flex;height:24px;background:var(--s2);border:1px solid var(--line);border-radius:4px;padding:1px;margin-bottom:8px}
+  .segw b{flex:1;font-weight:500;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:3px;color:var(--tx2)}
+  .segw b.on{background:var(--s4);color:var(--tx);box-shadow:inset 0 0 0 1px var(--line2)}
+  .light .segw b.on{background:#fff}
+  .segw b svg{width:12px;height:12px}
+
+  /* Galerie */
+  .search{display:flex;align-items:center;gap:6px;height:24px;background:var(--s2);border:1px solid var(--line);border-radius:4px;padding:0 7px;color:var(--tx3);margin-bottom:8px}
+  .cats{display:flex;gap:4px;margin-bottom:9px;flex-wrap:nowrap;overflow:hidden}
+  .cat{white-space:nowrap;padding:3px 8px;border-radius:11px;background:var(--s2);border:1px solid var(--line);color:var(--tx2);white-space:nowrap;font-size:10px}
+  .cat.on{background:var(--acbg);border-color:var(--ac);color:var(--tx)}
+  .gal{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .card{background:var(--s2);border:1px solid var(--line);border-radius:5px;overflow:hidden}
+  .card.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+  .thumb{height:104px;background:var(--s0);display:flex;align-items:center;justify-content:center;position:relative}
+  .fav{position:absolute;right:5px;top:5px;color:var(--tx3)}
+  .fav.on{color:#e0b341}
+  .fav svg{width:12px;height:12px}
+  .card .nm{padding:5px 7px 6px;display:flex;justify-content:space-between;align-items:center}
+  .card .nm b{font-weight:600;font-size:10.5px}
+  .card .nm i{font-style:normal;color:var(--tx3);font-size:9.5px}
+
+  /* Typo */
+  .roles{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+  .font{display:flex;align-items:center;height:28px;background:var(--s2);border:1px solid var(--line);border-radius:4px;padding:0 8px;gap:8px;margin-bottom:6px}
+  .font .aa{font-family:Georgia,serif;font-size:15px;width:22px}
+  .font .fn{flex:1}
+  .font .fs{color:var(--tx3)}
+  .tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+  .tf{display:flex;align-items:center;height:24px;background:var(--s2);border:1px solid var(--line);border-radius:3px;padding:0 6px;gap:5px}
+  .tf svg{color:var(--tx3);width:13px;height:13px}
+  .tf b{font-weight:500;flex:1}
+  .tf u{text-decoration:none;color:var(--tx3);font-size:9.5px}
+  .color{display:flex;align-items:center;gap:6px;height:24px;background:var(--s2);border:1px solid var(--line);border-radius:3px;padding:0 4px 0 3px}
+  .color .c{width:18px;height:16px;border-radius:2px;border:1px solid rgba(0,0,0,.25)}
+  .swatches{display:flex;gap:4px;margin:6px 0 8px}
+  .swatches span{width:18px;height:18px;border-radius:3px;border:1px solid rgba(0,0,0,.2)}
+  .swatches span.on{box-shadow:0 0 0 2px var(--s1),0 0 0 3px var(--ac)}
+  .spec{font-size:22px;padding:8px 10px;border:1px dashed var(--line2);border-radius:4px;margin-bottom:8px;display:flex;align-items:baseline;justify-content:space-between}
+  .spec small{font-size:9.5px;color:var(--tx3)}
+
+  /* Pied */
+  .ft{border-top:1px solid var(--line);background:var(--s0);padding:8px 10px 10px}
+  .st{display:flex;align-items:center;gap:6px;color:var(--tx2);font-size:10px;margin-bottom:7px}
+  .dot{width:6px;height:6px;border-radius:3px;background:var(--ok)}
+  .st .r{margin-left:auto;color:var(--tx3)}
+  .bar{height:3px;background:var(--s3);border-radius:2px;overflow:hidden;margin-bottom:7px}
+  .bar i{display:block;height:3px;width:62%;background:var(--ac)}
+  .act{display:flex;gap:6px}
+  .btn2{width:32px;height:30px;border:1px solid var(--line2);border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--tx2);background:var(--s2)}
+  .cta{flex:1;height:30px;border-radius:4px;background:var(--ac);color:#fff;font-weight:600;font-size:11.5px;display:flex;align-items:center;justify-content:center;gap:7px}
+  .cta svg{stroke:#fff}
+  .cta.cancel{background:transparent;border:1px solid var(--line2);color:var(--tx);flex:0 0 76px;font-weight:500}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="cal" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="1.2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></symbol>
+    <symbol id="lay" viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5" rx=".6"/><rect x="9" y="2" width="5" height="5" rx=".6"/><rect x="2" y="9" width="5" height="5" rx=".6"/><rect x="9" y="9" width="5" height="5" rx=".6"/></symbol>
+    <symbol id="typ" viewBox="0 0 16 16"><path d="M3 4.5V3h10v1.5M8 3v10M6 13h4"/></symbol>
+    <symbol id="col" viewBox="0 0 16 16"><path d="M8 2.2c2.6 3 4.2 5 4.2 7.1A4.2 4.2 0 0 1 3.8 9.3C3.8 7.2 5.4 5.2 8 2.2z"/></symbol>
+    <symbol id="tpl" viewBox="0 0 16 16"><rect x="2" y="2" width="5.5" height="5.5" rx=".6"/><rect x="8.5" y="2" width="5.5" height="5.5" rx=".6"/><rect x="2" y="8.5" width="5.5" height="5.5" rx=".6"/><path d="M11.25 9v4.5M9 11.25h4.5"/></symbol>
+    <symbol id="evt" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="1.2"/><path d="M2 6.5h12"/><path d="M8 8.3l.9 1.7 1.9.3-1.4 1.3.3 1.9L8 12.6l-1.7.9.3-1.9-1.4-1.3 1.9-.3z"/></symbol>
+    <symbol id="exp" viewBox="0 0 16 16"><path d="M8 2v8M5 7l3 3 3-3M3 11v2.5h10V11"/></symbol>
+    <symbol id="save" viewBox="0 0 16 16"><path d="M3 2.5h8l2.5 2.5v8.5H3z"/><path d="M5.5 2.5v3h4.5v-3M5.5 13.5v-4h5v4"/></symbol>
+    <symbol id="gear" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2"/><path d="M8 1.8v1.7M8 12.5v1.7M1.8 8h1.7M12.5 8h1.7M3.6 3.6l1.2 1.2M11.2 11.2l1.2 1.2M3.6 12.4l1.2-1.2M11.2 4.8l1.2-1.2"/></symbol>
+    <symbol id="minus" viewBox="0 0 16 16"><path d="M4 8h8"/></symbol>
+    <symbol id="plus" viewBox="0 0 16 16"><path d="M4 8h8M8 4v8"/></symbol>
+    <symbol id="fit" viewBox="0 0 16 16"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></symbol>
+    <symbol id="max" viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9"/></symbol>
+    <symbol id="l" viewBox="0 0 16 16"><path d="M10 3.5L5.5 8l4.5 4.5"/></symbol>
+    <symbol id="r" viewBox="0 0 16 16"><path d="M6 3.5L10.5 8 6 12.5"/></symbol>
+    <symbol id="por" viewBox="0 0 16 16"><rect x="4.5" y="2" width="7" height="12" rx="1"/></symbol>
+    <symbol id="lan" viewBox="0 0 16 16"><rect x="2" y="4.5" width="12" height="7" rx="1"/></symbol>
+    <symbol id="sq" viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" rx="1"/></symbol>
+    <symbol id="grid" viewBox="0 0 16 16"><rect x="2" y="2.5" width="12" height="11" rx="1"/><path d="M2 6h12M2 9.5h12M6 6v7.5M10 6v7.5"/></symbol>
+    <symbol id="list" viewBox="0 0 16 16"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.5M2.5 8h.5M2.5 12h.5"/></symbol>
+    <symbol id="lin" viewBox="0 0 16 16"><path d="M2 5h12M2 8h12M2 11h12"/></symbol>
+    <symbol id="chev" viewBox="0 0 16 16"><path d="M6 4l4 4-4 4"/></symbol>
+    <symbol id="srch" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.2"/><path d="M10.2 10.2L13.5 13.5"/></symbol>
+    <symbol id="star" viewBox="0 0 16 16"><path d="M8 2.2l1.8 3.7 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4L2.2 6.5l4-.6z"/></symbol>
+    <symbol id="ah" viewBox="0 0 16 16"><path d="M3 4h10M3 8h6M3 12h10"/></symbol>
+    <symbol id="trk" viewBox="0 0 16 16"><path d="M5 3l-2.5 9M5 3l2.5 9M3.4 9h3.2M10 8h4M10 8l1.3-1.3M10 8l1.3 1.3M14 8l-1.3-1.3M14 8l-1.3 1.3"/></symbol>
+    <symbol id="ld" viewBox="0 0 16 16"><path d="M7 4h7M7 8h7M7 12h7M3 3v10M2 4.3L3 3l1 1.3M2 11.7L3 13l1-1.3"/></symbol>
+    <symbol id="op" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5v11" /><path d="M8 4h3M8 6.5h4.8M8 9h5M8 11.5h3.5"/></symbol>
+  </defs>
+</svg>
+
+<div class="stage">
+  <div><div class="cap">1 · Onglet Disposition — thème sombre</div><div class="panel" id="p1"></div></div>
+  <div><div class="cap">2 · Onglet Modèles — galerie</div><div class="panel" id="p2"></div></div>
+  <div><div class="cap">3 · Onglet Typographie — thème clair, génération en cours</div><div class="panel light" id="p3"></div></div>
+</div>
+
+<script>
+const I = (id, cls='i') => `<svg class="${cls}"><use href="#${id}"/></svg>`;
+const MONTHS = ['JANVIER','FÉVRIER','MARS','AVRIL','MAI','JUIN','JUILLET','AOÛT','SEPTEMBRE','OCTOBRE','NOVEMBRE','DÉCEMBRE'];
+const dow = (y,m,d)=> new Date(Date.UTC(y,m,d)).getUTCDay();
+const dim = (y,m)=> new Date(Date.UTC(y,m+1,0)).getUTCDate();
+const HOL = {'0-1':1,'2-29':1,'4-1':1,'4-6':1,'4-17':1,'5-10':1,'7-15':1,'10-1':1,'10-28':1,'11-25':1};
+
+/* Mini calendrier dessiné en SVG : st = style */
+function miniCal(W,H,st){
+  const y=2027, cols=st.cols, rows=12/cols, pad=W*0.07;
+  let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+  s+=`<rect width="${W}" height="${H}" fill="${st.bg}"/>`;
+  if(st.header) s+=`<rect x="0" y="0" width="${W}" height="${H*st.header}" fill="${st.headerBg}"/>`;
+  const yh = H*(st.header||0.11);
+  s+=`<text x="${st.yearAlign==='left'?pad:W/2}" y="${yh*0.72}" font-family="${st.font}" font-weight="${st.yw||700}" font-size="${yh*0.52}" fill="${st.yc}" text-anchor="${st.yearAlign==='left'?'start':'middle'}" letter-spacing="${st.ls||0}">${st.yearLabel||'2027'}</text>`;
+  const top=yh+H*0.02, gx=W*0.035, gy=H*0.02;
+  const mw=(W-2*pad-(cols-1)*gx)/cols, mh=(H-top-pad*0.8-(rows-1)*gy)/rows;
+  for(let i=0;i<12;i++){
+    const c=i%cols, r=Math.floor(i/cols), x=pad+c*(mw+gx), yy=top+r*(mh+gy);
+    if(st.box) s+=`<rect x="${x}" y="${yy}" width="${mw}" height="${mh}" rx="${st.rad||0}" fill="${st.box}"/>`;
+    const th=mh*0.17;
+    if(st.band) s+=`<rect x="${x}" y="${yy}" width="${mw}" height="${th}" rx="${st.rad||0}" fill="${st.band}"/>`;
+    s+=`<text x="${st.tAlign==='left'?x+mw*0.04:x+mw/2}" y="${yy+th*0.72}" font-family="${st.font}" font-weight="700" font-size="${th*0.55}" fill="${st.band?'#fff':st.mc}" text-anchor="${st.tAlign==='left'?'start':'middle'}">${MONTHS[i]}</text>`;
+    const gy0=yy+th+mh*0.03, cw=mw/7, ch=(mh-th-mh*0.05)/7;
+    if(st.we) for(const k of [5,6]) s+=`<rect x="${x+k*cw}" y="${gy0}" width="${cw}" height="${ch*7}" fill="${st.we}"/>`;
+    for(let k=0;k<7;k++) s+=`<text x="${x+k*cw+cw/2}" y="${gy0+ch*0.7}" font-family="${st.font}" font-size="${ch*0.5}" fill="${st.dc}" text-anchor="middle" font-weight="600">${'LMMJVSD'[k]}</text>`;
+    const lead=(dow(y,i,1)+6)%7;
+    for(let d=1;d<=dim(y,i);d++){
+      const p=lead+d-1, cc=p%7, rr=Math.floor(p/7)+1;
+      const cx=x+cc*cw+cw/2, cy=gy0+rr*ch+ch*0.7;
+      const hol=HOL[i+'-'+d];
+      if(st.lines && cc===0) s+=`<rect x="${x}" y="${gy0+rr*ch}" width="${mw}" height="${Math.max(.4,ch*0.04)}" fill="${st.lines}"/>`;
+      if(hol && st.circle) s+=`<circle cx="${cx}" cy="${cy-ch*0.17}" r="${ch*0.36}" fill="${st.circle}"/>`;
+      const col = hol ? (st.circle?'#fff':st.hc) : cc===6 ? st.sc : st.tc;
+      s+=`<text x="${cx}" y="${cy}" font-family="${st.font}" font-size="${ch*0.5}" fill="${col}" text-anchor="middle">${d}</text>`;
+    }
+  }
+  return s+'</svg>';
+}
+function miniLinear(W,H,st){
+  let s=`<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg"><rect width="${W}" height="${H}" fill="#fff"/>`;
+  s+=`<text x="${W/2}" y="${H*0.12}" font-family="Arial" font-weight="700" font-size="${H*0.08}" text-anchor="middle" fill="#222">2027</text>`;
+  const top=H*0.18, rh=(H*0.76)/12, lw=W*0.13, cw=(W*0.92-lw)/31;
+  for(let m=0;m<12;m++){
+    const yy=top+m*rh;
+    s+=`<text x="${W*0.04}" y="${yy+rh*0.7}" font-family="Arial" font-weight="700" font-size="${rh*0.45}" fill="#222">${MONTHS[m].slice(0,3)}</text>`;
+    for(let d=1;d<=dim(2027,m);d++){
+      const wd=dow(2027,m,d), x=W*0.04+lw+(d-1)*cw;
+      if(wd===0||wd===6) s+=`<rect x="${x}" y="${yy}" width="${cw}" height="${rh}" fill="#ececec"/>`;
+      s+=`<text x="${x+cw/2}" y="${yy+rh*0.68}" font-family="Arial" font-size="${rh*0.38}" text-anchor="middle" fill="${wd===0?'#c0392b':'#333'}">${d}</text>`;
+    }
+    s+=`<rect x="${W*0.04}" y="${yy+rh-0.4}" width="${W*0.92}" height="0.4" fill="#ccc"/>`;
+  }
+  return s+'</svg>';
+}
+
+const STYLES = {
+  def:{cols:3,bg:'#fff',font:'Arial',yc:'#1a1a1a',mc:'#1a1a1a',dc:'#6a6a6a',tc:'#222',sc:'#c0392b',hc:'#c0392b'},
+  corp:{cols:3,bg:'#fff',font:'Arial',yc:'#0b4f8a',mc:'#0b4f8a',dc:'#0b4f8a',tc:'#16324f',sc:'#0b4f8a',hc:'#0b4f8a',band:'#0b4f8a',box:'#f2f5f9',we:'#e1e8f0',rad:1.5},
+  ele:{cols:3,bg:'#111',font:'Georgia',yc:'#b8953f',mc:'#b8953f',dc:'#8c8c8c',tc:'#eee',sc:'#b8953f',hc:'#b8953f',ls:3},
+  mini:{cols:3,bg:'#fff',font:'Arial',yc:'#111',mc:'#111',dc:'#aaa',tc:'#333',sc:'#999',hc:'#111',yearAlign:'left',tAlign:'left',yw:300,circle:'#111'},
+  mod:{cols:3,bg:'#fff',font:'Arial',yc:'#111',mc:'#ff5a1f',dc:'#666',tc:'#111',sc:'#ff5a1f',hc:'#ff5a1f',box:'#f0f0f0',we:'#ffe3d6',rad:2},
+  inst:{cols:4,bg:'#fff',font:'Times New Roman',yc:'#002654',mc:'#002654',dc:'#555',tc:'#222',sc:'#ce1126',hc:'#ce1126',lines:'#cfd6de',header:0.16,headerBg:'#eef1f4'},
+};
+
+/* ---------- Construction des panneaux ---------- */
+function header(){
+  return `<div class="hdr"><div class="mark">${I('cal')}</div><div class="ttl">GIR Calendar Pro</div>
+  <div class="ib" title="Enregistrer les réglages">${I('save')}</div><div class="ib" title="Préférences">${I('gear')}</div></div>`;
+}
+function essentials(months='12', orient='por'){
+  const segM = ['1','3','6','12','24'].map(v=>`<b class="${v===months?'on':''}">${v}</b>`).join('') + `<b title="Durée personnalisée">${I('plus')}</b>`;
+  return `<div class="ess">
+    <div class="fld"><span class="fl">Année</span><div class="step"><span class="a">${I('l')}</span><span>2027</span><span class="a">${I('r')}</span></div></div>
+    <div class="fld" style="flex:1"><span class="fl">Mois</span><div class="seg">${segM}</div></div>
+    <div class="fld"><span class="fl">Orientation</span><div class="seg">${['por','lan','sq'].map(o=>`<b class="${o===orient?'on':''}">${I(o)}</b>`).join('')}</div></div>
+  </div>`;
+}
+function preview(inner, meta, zoom='62 %', pager=''){
+  return `<div class="pv">${pager?`<div class="pager"><span class="ib">${I('l')}</span>${pager}<span class="ib">${I('r')}</span></div>`:''}
+    <div class="tools"><span class="ib" title="Zoom arrière">${I('minus')}</span><span class="z">${zoom}</span><span class="ib" title="Zoom avant">${I('plus')}</span><span class="ib" title="Ajuster">${I('fit')}</span><span class="ib" title="Aperçu agrandi">${I('max')}</span></div>
+    ${inner}
+    <div class="meta">${meta}</div></div>`;
+}
+function tabs(active){
+  const T=[['lay','Disposition'],['typ','Typo'],['col','Couleurs'],['tpl','Modèles'],['evt','Événements'],['exp','Export']];
+  return `<div class="tabs">${T.map(([i,l])=>`<div class="tab ${l===active?'on':''}">${I(i)}${l}</div>`).join('')}</div>`;
+}
+function footer(busy){
+  if(busy) return `<div class="ft"><div class="st"><span class="dot" style="background:var(--ac)"></span>Génération · Août — Dates<span class="r">62 % · 7 / 12 documents</span></div>
+    <div class="bar"><i></i></div><div class="act"><div class="btn2" title="Enregistrer les réglages">${I('save')}</div><div class="cta" style="opacity:.55">${I('cal')}Générer le calendrier</div><div class="cta cancel">Annuler</div></div></div>`;
+  return `<div class="ft"><div class="st"><span class="dot"></span>Prêt · nouveau document<span class="r">≈ 284 calques · mode standard</span></div>
+    <div class="act"><div class="btn2" title="Enregistrer les réglages">${I('save')}</div><div class="cta">${I('cal')}Générer le calendrier</div></div></div>`;
+}
+function layThumb(c,r,label,on){
+  const W=44,H=30, cw=Math.min((W-(c-1)*1.5)/c, ((H-(r-1)*1.5)/r)/1.3), ch=cw*1.3;
+  const cells = Array.from({length:c*r},()=>`<i style="width:${Math.max(1.6,cw)}px;height:${Math.max(1.6,ch)}px"></i>`).join('');
+  return `<div class="lay ${on?'on':''}"><div class="g" style="grid-template-columns:repeat(${c},auto)">${cells}</div><small>${label}</small></div>`;
+}
+const meta = (fmt) => `<span class="chip">${fmt}</span><span>210 × 297 mm</span><i>·</i><span>300 ppp</span><i>·</i><span>CMJN</span><span style="margin-left:auto">1 doc.</span>`;
+
+/* Panneau 1 — Disposition */
+document.getElementById('p1').innerHTML = header() + essentials() +
+  preview(`<div class="page" style="width:146px;height:206px">${miniCal(146,206,STYLES.def)}</div>`, meta('A4')) +
+  tabs('Disposition') +
+  `<div class="body">
+    <div class="segw"><b class="on">${I('grid')}Grille</b><b>${I('list')}Agenda</b><b>${I('lin')}Linéaire</b></div>
+    <div class="sh">Mois sur la page</div>
+    <div class="lays">
+      ${layThumb(1,12,'1×12')}${layThumb(12,1,'12×1')}${layThumb(2,6,'2×6')}${layThumb(6,2,'6×2')}${layThumb(3,4,'3×4',true)}${layThumb(4,3,'4×3')}
+      <div class="lay"><svg class="i" style="width:16px;height:16px"><use href="#plus"/></svg><small>Perso</small></div>
+    </div>
+    <div class="sh">Espacements</div>
+    <div class="pair">
+      <div class="row"><span class="lb">Entre mois ↔</span><div class="num w"><b>8</b><u>mm</u></div></div>
+      <div class="row"><span class="lb">Entre mois ↕</span><div class="num w"><b>8</b><u>mm</u></div></div>
+      <div class="row"><span class="lb">Entre cases</span><div class="num w"><b>0</b><u>mm</u></div></div>
+      <div class="row"><span class="lb">Marge mois</span><div class="num w"><b>2</b><u>mm</u></div></div>
+    </div>
+    <div class="sep"></div>
+    <div class="sh">Chiffres</div>
+    <div class="row"><span class="lb">Horizontal</span>
+      <div class="seg"><b>Gauche</b><b class="on">Centre</b><b>Droite</b></div></div>
+    <div class="row"><span class="lb">Vertical</span>
+      <div class="seg"><b>Haut</b><b class="on">Milieu</b><b>Bas</b></div></div>
+    <div class="row"><span class="lb">Toujours 6 semaines</span><div class="sw on"></div></div>
+    <div class="row"><span class="lb">Cases carrées</span><div class="sw"></div></div>
+    <div class="row"><span class="lb">Numéros de semaine ISO</span><div class="sw"></div></div>
+    <div class="adv">${I('chev')}Avancé · titres, année, zone de notes, ordre de lecture</div>
+  </div>` + footer(false);
+
+/* Panneau 2 — Modèles */
+const card = (st,name,cat,on,fav,linear) => `<div class="card ${on?'on':''}"><div class="thumb"><div class="page">${linear?miniLinear(124,88):miniCal(st.cols===4?110:66,st.cols===4?80:94,st)}</div><span class="fav ${fav?'on':''}">${I('star')}</span></div><div class="nm"><b>${name}</b><i>${cat}</i></div></div>`;
+document.getElementById('p2').innerHTML = header() + essentials() +
+  preview(`<div class="page" style="width:146px;height:206px">${miniCal(146,206,STYLES.corp)}</div>`, meta('A4')) +
+  tabs('Modèles') +
+  `<div class="body">
+    <div class="search">${I('srch')}Rechercher un modèle…</div>
+    <div class="cats"><span class="cat on">Tous · 37</span><span class="cat">★ Favoris</span><span class="cat">Mes modèles</span><span class="cat">Corporate</span><span class="cat">Élégant</span></div>
+    <div class="gal">
+      ${card(STYLES.corp,'Bandeau entreprise','Corporate',true,true)}
+      ${card(STYLES.ele,'Or et noir','Élégant',false,true)}
+      ${card(STYLES.mini,'Point','Minimaliste',false,false)}
+      ${card(STYLES.mod,'Gras moderne','Moderne',false,false)}
+    </div>
+  </div>` + footer(false);
+
+/* Panneau 3 — Typographie, clair, en cours */
+document.getElementById('p3').innerHTML = header() + essentials('12','lan') +
+  preview(`<div class="page" style="width:240px;height:170px">${miniCal(240,170,{...STYLES.inst})}</div>`, meta('A4').replace('210 × 297','297 × 210'), 'Ajuster') +
+  tabs('Typo') +
+  `<div class="body">
+    <div class="sh">Élément</div>
+    <div class="roles"><span class="cat">Année</span><span class="cat">Mois</span><span class="cat">Jours</span><span class="cat on">Dates</span><span class="cat">Samedis</span><span class="cat">Dimanches</span><span class="cat">Fériés</span></div>
+    <div class="font"><span class="aa">Aa</span><span class="fn">Times New Roman</span><span class="fs">Regular</span>${I('chev')}</div>
+    <div class="tgrid">
+      <div class="tf" title="Taille">${I('typ')}<b>11</b><u>pt</u></div>
+      <div class="tf" title="Interlettrage">${I('trk')}<b>0</b><u>‰</u></div>
+      <div class="tf" title="Interligne">${I('ld')}<b>Auto</b></div>
+    </div>
+    <div class="row"><span class="lb">Taille automatique</span><div class="sw on"></div></div>
+    <div class="row"><span class="lb">Casse</span><div class="seg"><b class="on">Aa</b><b>AA</b><b>aa</b><b>Ab</b></div></div>
+    <div class="row"><span class="lb">Couleur</span><div class="color"><span class="c" style="background:#222"></span>C 0 M 0 J 0 N 90</div></div>
+    <div class="swatches"><span style="background:#222" class="on"></span><span style="background:#002654"></span><span style="background:#ce1126"></span><span style="background:#7a7a7a"></span><span style="background:#b8953f"></span><span style="background:#fff"></span></div>
+    <div class="spec" style="font-family:'Times New Roman',serif"><span>1 · 14 · 28</span><small>Times New Roman 11 pt</small></div>
+    <div class="adv">${I('chev')}Opacité, abréviations des jours</div>
+  </div>` + footer(true);
+</script>
+</body>
+</html>

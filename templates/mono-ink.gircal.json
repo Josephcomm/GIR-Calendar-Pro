@@ -1,0 +1,47 @@
+{
+  "format": "gir-calendar-pro/template",
+  "version": 1,
+  "template": {
+    "id": "mono-ink",
+    "name": "Encre",
+    "category": "Monochrome",
+    "description": "Noir pur, contrastes par la graisse uniquement (impression 1 couleur).",
+    "config": {
+      "graphics": {
+        "holidayMarker": {
+          "enabled": true,
+          "shape": "box",
+          "filled": false,
+          "color": "#000000",
+          "width": 0.2
+        }
+      },
+      "styles": {
+        "date": {
+          "color": "#000000"
+        },
+        "saturday": {
+          "color": "#000000"
+        },
+        "sunday": {
+          "font": "Arial-BoldMT",
+          "color": "#000000"
+        },
+        "holiday": {
+          "font": "Arial-BoldMT",
+          "color": "#000000"
+        },
+        "dayName": {
+          "color": "#000000"
+        },
+        "weekNumber": {
+          "color": "#000000"
+        },
+        "adjacent": {
+          "color": "#000000",
+          "opacity": 35
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "gir-calendar-pro",
+  "version": "1.4.1",
+  "private": true,
+  "description": "GIR Calendar Pro — open-source calendar generator for Adobe Photoshop (UXP plugin).",
+  "keywords": [
+    "photoshop",
+    "uxp",
+    "plugin",
+    "calendar",
+    "graphic-design",
+    "print"
+  ],
+  "homepage": "https://github.com/Josephcomm/GIR-Calendar-Pro#readme",
+  "bugs": {
+    "url": "https://github.com/Josephcomm/GIR-Calendar-Pro/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Josephcomm/GIR-Calendar-Pro.git"
+  },
+  "license": "MIT",
+  "author": "GIR COMMUNICATION",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts",
+    "package": "npm run typecheck && npm test && npm run build && node scripts/package-ccx.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "format": "gir-calendar-pro/template",
+  "version": 1,
+  "template": {
+    "id": "we-sunday-first",
+    "name": "Dimanche d’abord",
+    "category": "Week-ends colorés",
+    "description": "Semaine commençant le dimanche (usage nord-américain), anglais, week-ends bleus.",
+    "config": {
+      "locale": {
+        "lang": "en",
+        "firstDayOfWeek": 0,
+        "dayNameFormat": "short3"
+      },
+      "holidays": {
+        "countries": [
+          "US"
+        ]
+      },
+      "graphics": {
+        "weekendBackground": {
+          "enabled": true,
+          "color": "#dbe9f7"
+        },
+        "cellOutline": {
+          "enabled": true,
+          "width": 0.1,
+          "color": "#c3d4e6"
+        }
+      },
+      "styles": {
+        "saturday": {
+          "color": "#1f5fa6"
+        },
+        "sunday": {
+          "color": "#1f5fa6"
+        }
+      }
+    }
+  }
+}

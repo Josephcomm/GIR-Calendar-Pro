@@ -1,0 +1,54 @@
+{
+  "format": "gir-calendar-pro/template",
+  "version": 1,
+  "template": {
+    "id": "inst-republic",
+    "name": "République",
+    "category": "Institutionnel",
+    "description": "Sobre et lisible : cases encadrées, fériés en gras, numéros de semaine, noms d’événements.",
+    "config": {
+      "layout": {
+        "cols": 3,
+        "rows": 4,
+        "cellGapX": 0,
+        "cellGapY": 0
+      },
+      "display": {
+        "weekNumbers": true,
+        "eventNames": true
+      },
+      "graphics": {
+        "cellOutline": {
+          "enabled": true,
+          "color": "#9aa5b1",
+          "width": 0.15
+        },
+        "weekendBackground": {
+          "enabled": true,
+          "color": "#eef1f4"
+        }
+      },
+      "locale": {
+        "dayNameFormat": "short3"
+      },
+      "styles": {
+        "year": {
+          "font": "TimesNewRomanPS-BoldMT",
+          "size": 40,
+          "color": "#002654"
+        },
+        "monthName": {
+          "font": "TimesNewRomanPS-BoldMT",
+          "color": "#002654"
+        },
+        "holiday": {
+          "font": "Arial-BoldMT",
+          "color": "#ce1126"
+        },
+        "sunday": {
+          "color": "#ce1126"
+        }
+      }
+    }
+  }
+}

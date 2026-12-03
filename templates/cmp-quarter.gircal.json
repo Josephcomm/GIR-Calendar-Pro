@@ -1,0 +1,28 @@
+{
+  "format": "gir-calendar-pro/template",
+  "version": 1,
+  "template": {
+    "id": "cmp-quarter",
+    "name": "Trimestriel",
+    "category": "Compact",
+    "description": "Trois mois par page (1×3), quatre pages, notes à droite.",
+    "config": {
+      "page": {
+        "monthsPerPage": 3
+      },
+      "layout": {
+        "cols": 1,
+        "rows": 3,
+        "notesHeight": 0,
+        "titlePosition": "left",
+        "titleHeight": 14
+      },
+      "graphics": {
+        "borderH": {
+          "enabled": true,
+          "width": 0.1
+        }
+      }
+    }
+  }
+}

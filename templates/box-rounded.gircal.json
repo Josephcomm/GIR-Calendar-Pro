@@ -1,0 +1,41 @@
+{
+  "format": "gir-calendar-pro/template",
+  "version": 1,
+  "template": {
+    "id": "box-rounded",
+    "name": "Cases arrondies",
+    "category": "Avec cases",
+    "description": "Cases arrondies espacées, fond pastel, chiffres centrés.",
+    "config": {
+      "layout": {
+        "cellGapX": 0.7,
+        "cellGapY": 0.7
+      },
+      "graphics": {
+        "cellBackground": {
+          "enabled": true,
+          "color": "#eaf4f4"
+        },
+        "weekendBackground": {
+          "enabled": true,
+          "color": "#cfe8e8"
+        },
+        "cornerRadius": 1.8
+      },
+      "styles": {
+        "sunday": {
+          "color": "#127475"
+        },
+        "saturday": {
+          "color": "#127475"
+        },
+        "monthName": {
+          "color": "#127475"
+        },
+        "year": {
+          "color": "#127475"
+        }
+      }
+    }
+  }
+}

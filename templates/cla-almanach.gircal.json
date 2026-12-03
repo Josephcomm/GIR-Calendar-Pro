@@ -1,0 +1,53 @@
+{
+  "format": "gir-calendar-pro/template",
+  "version": 1,
+  "template": {
+    "id": "cla-almanach",
+    "name": "Almanach",
+    "category": "Classique",
+    "description": "Agenda en liste : un mois par colonne, noms des jours, fêtes en toutes lettres.",
+    "config": {
+      "page": {
+        "orientation": "landscape",
+        "width": 297,
+        "height": 210
+      },
+      "layout": {
+        "kind": "list",
+        "cols": 6,
+        "rows": 2,
+        "monthGapX": 4,
+        "titleHeight": 14
+      },
+      "display": {
+        "eventNames": true
+      },
+      "locale": {
+        "dayNameFormat": "short3"
+      },
+      "graphics": {
+        "notesLines": {
+          "enabled": true,
+          "width": 0.1,
+          "color": "#dddddd"
+        },
+        "weekendBackground": {
+          "enabled": true,
+          "color": "#f1ece4"
+        }
+      },
+      "styles": {
+        "monthName": {
+          "font": "TimesNewRomanPS-BoldMT"
+        },
+        "date": {
+          "font": "TimesNewRomanPSMT"
+        },
+        "dayName": {
+          "font": "TimesNewRomanPS-ItalicMT",
+          "align": "left"
+        }
+      }
+    }
+  }
+}

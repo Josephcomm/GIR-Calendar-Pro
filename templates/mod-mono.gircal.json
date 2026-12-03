@@ -1,0 +1,52 @@
+{
+  "format": "gir-calendar-pro/template",
+  "version": 1,
+  "template": {
+    "id": "mod-mono",
+    "name": "Code",
+    "category": "Moderne",
+    "description": "Police à chasse fixe, semaine commençant dimanche, numéros de semaine.",
+    "config": {
+      "locale": {
+        "firstDayOfWeek": 0,
+        "dayNameFormat": "short2"
+      },
+      "display": {
+        "weekNumbers": true,
+        "weekPrefix": "#"
+      },
+      "layout": {
+        "titleAlign": "left",
+        "numberAlign": "right"
+      },
+      "styles": {
+        "year": {
+          "font": "CourierNewPS-BoldMT",
+          "size": 44
+        },
+        "monthName": {
+          "font": "CourierNewPS-BoldMT",
+          "textCase": "lower",
+          "size": 14
+        },
+        "date": {
+          "font": "CourierNewPSMT"
+        },
+        "saturday": {
+          "font": "CourierNewPSMT"
+        },
+        "sunday": {
+          "font": "CourierNewPSMT",
+          "color": "#2962ff"
+        },
+        "holiday": {
+          "font": "CourierNewPS-BoldMT",
+          "color": "#2962ff"
+        },
+        "dayName": {
+          "font": "CourierNewPSMT"
+        }
+      }
+    }
+  }
+}
